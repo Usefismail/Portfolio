@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youssef Ismail - Scientific Content Specialist</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-dev@latest"></script>
+
+    <!-- Google Font: Poppins (Clean, modern, satisfying) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Use the Poppins font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0B1120; /* Deep midnight blue */
+            color: #E0E0E0; /* Soft white text */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        
+        /* Subtle "Nebula" Parallax Background Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Faint radial gradients to create "depth" */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.1), transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B1120; }
+        ::-webkit-scrollbar-thumb { background: #3B82F6; /* Blue-500 */ border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563EB; /* Blue-600 */ }
+
+        /* Modal (for certificates) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s;
+        }
+        .modal-content {
+            margin: 5% auto;
+            display: block;
+            width: 90%;
+            max-width: 800px;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        #modal-caption {
+            text-align: center;
+            color: #ccc;
+            padding: 10px 0;
+            font-size: 1.25rem;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .modal-close:hover, .modal-close:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 3D Card Perspective */
+        .perspective-container {
+            perspective: 1000px;
+        }
+
+        /* 3D Card Hover Effect */
+        .card-3d {
+            transition: all 0.3s ease-out;
+            transform-style: preserve-3d;
+        }
+        .perspective-container:hover .card-3d {
+            transform: rotateX(5deg) rotateY(5deg) scale(1.05) translateZ(20px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header class="bg-[#0B1120]/80 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-gray-700/30">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Your Photo -->
+                <a href="#home" class="flex-shrink-0 flex items-center gap-3">
+                    <!-- 
+                        ACTION 1: Your photo is now linked.
+                    -->
+                    <img 
+                        src="https://i.postimg.cc/652f5nFy/photo.jpg" 
+                        onerror="this.src='https://placehold.co/60x60/3B82F6/FFFFFF?text=YI&font=poppins'"
+                        alt="Youssef Ismail Logo" 
+                        class="h-12 w-12 rounded-full object-cover border-2 border-blue-500 shadow-md">
+                    <span class="text-xl font-bold text-white hidden sm:inline">Youssef Ismail</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex md:space-x-8">
+                    <a href="#about" class="text-base font-medium text-gray-300 hover:text-blue-400 transition-colors duration-300">About Me</a>
+                    <a href="#portfolio" class="text-base font-medium text-gray-300 hover:text-blue-400 transition-colors duration-300">Portfolio</a>
+                    <a href="#certificates" class="text-base font-medium text-gray-300 hover:text-blue-400 transition-colors duration-300">Certificates</a>
+                    <a href="#contact" class="inline-flex items-center px-5 py-2.5 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-500 transition-all duration-300 transform hover:scale-105">
+                        Contact
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="p-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-700/50" aria-label="Open main menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#111827] shadow-lg border-t border-gray-700/30 z-40">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">About Me</a>
+                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">Portfolio</a>
+                <a href="#certificates" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700/50">Certificates</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-blue-600 hover:bg-blue-500">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="overflow-hidden">
+
+        <!-- Hero Section (#home) -->
+        <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 md:pt-32 md:pb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="text-center md:text-left">
+                    <span class="text-blue-400 font-semibold uppercase tracking-wider">Scientific Writer, Translator & Marketer</span>
+                    <h1 class="mt-4 text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                        I Make Complex Science Clear & Compelling.
+                    </h1>
+                    <p class="mt-6 text-lg text-gray-300 max-w-lg mx-auto md:mx-0">
+                        I'm Youssef, a <span class="font-semibold text-white">medical student</span> with a <span class="font-semibold text-white">3-year chemistry background</span> and <span class="font-semibold text-white">4.5 years of professional writing experience</span>. I turn complex science into content that builds authority.
+                    </p>
+                    <div class="mt-10 flex gap-4 justify-center md:justify-start">
+                        <a href="#portfolio" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-500 transition-all duration-300 transform hover:scale-105">
+                            View My Work
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 border border-gray-600 text-base font-medium rounded-lg shadow-sm text-gray-200 bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 transform hover:scale-105">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image (Your Photo) -->
+                <div class="flex justify-center perspective-container">
+                    <div class="card-3d p-2 bg-gray-800/40 rounded-full shadow-2xl">
+                        <!-- 
+                            ACTION 2: Your photo is now linked here too.
+                        -->
+                        <img 
+                            src="https://i.postimg.cc/652f5nFy/photo.jpg" 
+                            onerror="this.src='https://placehold.co/400x400/3B82F6/FFFFFF?text=Youssef+I.&font=poppins'"
+                            alt="Youssef Ismail, Scientific Writer" 
+                            class="rounded-full shadow-2xl w-64 h-64 lg:w-96 lg:h-96 object-cover border-4 border-blue-500/50">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me (#about) -->
+        <section id="about" class="bg-gray-900/50 py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">About Me</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-300">
+                        You don't need just a writer. You need an expert you can trust.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: Scientific Authority -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg p-8 h-full">
+                            <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-600/20 text-blue-400 rounded-lg">
+                                <i data-lucide="atom" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="mt-6 text-xl font-bold text-white">Scientific Authority</h3>
+                            <p class="mt-2 text-base text-gray-300">
+                                As a <span class="font-semibold text-white">medical student</span> (Life Sciences) and with <span class="font-semibold text-white">3 years of chemistry experience</span> (Hard Sciences), I write with true accuracy and confidence.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Proven Reliability -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg p-8 h-full">
+                            <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-600/20 text-blue-400 rounded-lg">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="mt-6 text-xl font-bold text-white">Proven Reliability</h3>
+                            <p class="mt-2 text-base text-gray-300">
+                                <span class="font-semibold text-white">4.5 years of in-office experience</span> and a <span class="font-semibold text-white">4x "Employee of the Month"</span> award prove my commitment to quality and deadlines.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Creative & Technical Skill -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg p-8 h-full">
+                            <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-600/20 text-blue-400 rounded-lg">
+                                <i data-lucide="edit-3" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="mt-6 text-xl font-bold text-white">Creative & Technical Skill</h3>
+                            <p class="mt-2 text-base text-gray-300">
+                                I am an expert in both <span class="font-semibold text-white">technical writing</span> and <span class="font-semibold text-white">creative marketing posts</span>. I can translate complex topics for any audience, in English or Arabic.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio (#portfolio) -->
+        <section id="portfolio" class="py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">My Work Samples</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-300">
+                        Here are a few samples I created to demonstrate my expertise.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Sample 1: SEO Blog Post -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+                            <div class="p-6 flex flex-col flex-grow">
+                                <span class="text-sm text-blue-400 font-semibold">SEO BLOG POST</span>
+                                <h3 class="mt-2 text-xl font-bold text-white">Spec Sample: 5 Myths About Type 2 Diabetes</h3>
+                                <div class="mt-4 text-base text-gray-300 flex-grow space-y-3 overflow-y-auto h-64 pr-2">
+                                    <p class="font-semibold">Myth 1: Only overweight people get Type 2 Diabetes.</p>
+                                    <p class="text-gray-400"><span class="font-semibold text-gray-100">Fact:</span> While obesity is a major risk factor, it's not the only one. Genetics, age, and ethnicity play significant roles. Many individuals with a "normal" BMI can develop Type 2 Diabetes, especially if they have a strong family history or an inactive lifestyle.</p>
+                                    <p class="font-semibold">Myth 2: Eating too much sugar causes diabetes.</p>
+                                    <p class="text-gray-400"><span class="font-semibold text-gray-100">Fact:</span> This is an oversimplification. A high-sugar diet can lead to weight gain, which *increases* your risk, but it's not a direct cause. The primary issue is insulin resistance, a complex metabolic process where your body's cells don't respond properly to insulin.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample 2: EN/AR Translation -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+                            <div class="p-6 flex flex-col flex-grow">
+                                <span class="text-sm text-blue-400 font-semibold">SCIENTIFIC TRANSLATION</span>
+                                <h3 class="mt-2 text-xl font-bold text-white">Spec Sample: Chemistry Abstract (EN/AR)</h3>
+                                <div class="mt-4 flex-grow overflow-y-auto h-64 pr-2">
+                                    <!-- Side-by-Side Translation Component -->
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="font-semibold text-white">English (Source)</h4>
+                                            <div class="mt-2 text-sm text-gray-300 border-l-2 border-blue-500 pl-3">
+                                                <p><strong class="text-white">Abstract:</strong> This study investigates the catalytic properties of novel zeolite-based nanostructures in the optimization of Fischer-Tropsch synthesis. By modifying the pore architecture and active site distribution, we demonstrate a significant enhancement in selectivity towards long-chain hydrocarbons. This research provides a pathway for developing more efficient catalysts for converting syngas into valuable liquid fuels.</p>
+                                            </div>
+                                        </div>
+                                        <!-- Add dir="rtl" for right-to-left Arabic text -->
+                                        <div dir="rtl">
+                                            <h4 class="font-semibold text-white">العربية (الترجمة)</h4>
+                                            <div class="mt-2 text-sm text-gray-300 border-r-2 border-green-500 pr-3">
+                                                <p><strong class="text-white">ملخص:</strong> تبحث هذه الدراسة في الخواص التحفيزية لبنى نانوية جديدة قائمة على الزيوليت في تحسين عملية فيشر-تروبش. من خلال تعديل البنية المسامية وتوزيع المواقع النشطة، نُظهر تعزيزًا كبيرًا في الانتقائية تجاه الهيدروكربونات طويلة السلسلة. يوفر هذا البحث مسارًا لتطوير محفزات أكثر كفاءة لتحويل الغاز التخليقي إلى وقود سائل قيم.</p>
+                                            </div>
+                                        </div>
+                                        <!-- Add dir="rtl" for right-to-left Arabic text -->
+                                        <div dir="rtl">
+                                            <h4 class="font-semibold text-white">العربية (الترجمة)</h4>
+                                            <div class="mt-2 text-sm text-gray-300 border-r-2 border-green-500 pr-3">
+                                                <p><strong>ملخص:</strong> تبحث هذه الدراسة في الخواص التحفيزية لبنى نانوية جديدة قائمة على الزيوليت في تحسين عملية فيشر-تروبش. من خلال تعديل البنية المسامية وتوزيع المواقع النشطة، نُظهر تعزيزًا كبيرًا في الانتقائية تجاه الهيدروكربونات طويلة السلسلة. يوفر هذا البحث مسارًا لتطوير محفزات أكثر كفاءة لتحويل الغاز التخليقي إلى وقود سائل قيم.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample 3: Creative Marketing Post -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+                            <div class="p-6 flex flex-col flex-grow">
+                                <span class="text-sm text-blue-400 font-semibold">CREATIVE MARKETING POST</span>
+                                <h3 class="mt-2 text-xl font-bold text-white">Spec Sample: "The Chemistry of a Perfect Cup of Coffee"</h3>
+                                <div class="mt-4 text-base text-gray-300 flex-grow space-y-3 overflow-y-auto h-64 pr-2">
+                                    <p>Ever wonder why your morning coffee is magic? It's not just a drink; it's a cup of complex chemistry!</p>
+                                    <p class="text-gray-400">When you roast a coffee bean, you're initiating the <span class="font-semibold text-white">Maillard Reaction</span>. This is the same chemical process that gives bread its crust and steak its savory flavor. Sugars and amino acids react, creating hundreds of new flavor and aroma compounds, from nutty pyrazines to fruity furans.</p>
+                                    <p class="text-gray-400">That's why a light roast is bright and acidic, while a dark roast is bold and smoky. You're literally tasting a different chemical profile!</p>
+                                    <p class="font-semibold">So next time you sip, smile and thank the beautiful science of the Maillard Reaction for your perfect cup.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications (#certificates) -->
+        <section id="certificates" class="bg-gray-900/50 py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">Awards & Certifications</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-300">
+                        My skills and dedication, recognized.
+                    </p>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                    <!-- Certificate 1: Gahbaz Award -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg p-6 group text-center cursor-pointer" 
+                             onclick="openModal('https://i.postimg.cc/tgJ96Rbc/Certificate_of_experience.png', 'Employee of the Month - Gahbaz Academy')">
+                            <!-- 
+                                NEW: Inline SVG logo for Gahbaz Academy. 
+                                This looks professional and requires no image upload.
+                            -->
+                            <div classs="w-full h-40 flex items-center justify-center rounded-md mb-4 p-2">
+                                <svg class="w-full h-40" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="200" rx="20" fill="#0B1120"/>
+                                    <path d="M 60 140 L 60 80 Q 60 60, 80 60 L 120 60 Q 140 60, 140 80 L 140 110 Q 140 130, 120 130 L 90 130 L 140 140" stroke="#3B82F6" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                                    <line x1="115" y1="100" x2="140" y2="100" stroke="#34D399" stroke-width="12" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Gahbaz Academy for Science & Arts</h3>
+                            <p class="text-base text-gray-300">Employee of the month for 4 months in a row</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 2: Medical -->
+                    <div class="perspective-container">
+                        <div class="card-3d bg-gray-800/60 rounded-xl shadow-lg p-6 group text-center cursor-pointer"
+                             onclick="openModal('https://i.postimg.cc/W4yTwRbN/الشهادة.png', 'Medical Certification')">
+                        <!-- PASTE MEDICAL CERT THUMBNAIL/FILE URL HERE -->
+                        <img src="[YOUR_MEDICAL_CERT_1_THUMBNAIL_URL_HERE]" 
+                             onerror="this.src='https://placehold.co/600x400/0B1120/3B82F6?text=Medical+Cert+1&font=poppins'"
+                             alt="Medical Certificate" class="w-full h-40 object-cover rounded-md mb-4">
+                            <h3 class="text-xl font-bold text-white">Medical Certification 1</h3>
+                            <p class="text-base text-gray-300">IC-OS and ECG Coorpiration and attendance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services (Combined with Contact) -->
+        <section id="contact" class="py-20 lg:py-32">
+            <div class="max-w-4xl mx-auto text-center px-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Ready to build your authority?</h2>
+                <p class="mt-4 text-lg text-gray-300">
+                    Let's work together. Whether you need a single blog post or a complex translation, I'm ready to help.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://wa.me/201023556281" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-green-500 hover:bg-green-400 transition-all duration-300 transform hover:scale-105">
+                        <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> Chat on WhatsApp
+                    </a>
+                    <a href="mailto:youssefismail8373@gmail.com" class="inline-flex items-center justify-center px-6 py-3 border border-gray-600 text-base font-medium rounded-lg shadow-sm text-gray-200 bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 transform hover:scale-105">
+                        <i data-lucide="mail" class="w-5 h-5 mr-2"></i> Send me an Email
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 border-t border-gray-700/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-base text-gray-400">&copy; 2025 Youssef Ismail. All rights reserved.</p>
+                <div class="flex space-x-5 mt-4 sm:mt-0">
+                    <a href="mailto:youssefismail8373@gmail.com" title="Email" class="text-gray-400 hover:text-blue-400 transition-colors duration-300">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://wa.me/201023556281" title="WhatsApp" class="text-gray-400 hover:text-green-400 transition-colors duration-300">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Certificate Modal HTML -->
+    <div id="certificate-modal" class="modal" onclick="closeModal()">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modal-image" src="" alt="Certificate Image">
+        </div>
+        <div id="modal-caption"></div>
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+        window.onload = function() {
+            try {
+                // Initialize Lucide Icons
+                lucide.createIcons();
+                
+                // Mobile Menu Toggle
+                const menuBtn = document.getElementById('menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if(menuBtn) {
+                    menuBtn.addEventListener('click', () => {
+                        mobileMenu.classList.toggle('hidden');
+                    });
+                }
+                
+                // Close mobile menu when a link is clicked
+                if(mobileMenu) {
+                    mobileMenu.querySelectorAll('a').forEach(link => {
+                        link.addEventListener('click', () => {
+                            mobileMenu.classList.add('hidden');
+                        });
+                    });
+                }
+
+                // Add fade-in effect to sections on scroll
+                const sections = document.querySelectorAll('section');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = 1;
+                            entry.target.style.transform = 'translateY(0)';
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                sections.forEach(section => {
+                    section.style.opacity = 0;
+                    section.style.transform = 'translateY(30px)';
+                    section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                    observer.observe(section);
+                });
+
+            } catch (e) {
+                console.error("Initialization error:", e);
+            }
+        };
+
+        // --- Modal JavaScript ---
+        const modal = document.getElementById('certificate-modal');
+        const modalImg = document.getElementById('modal-image');
+        const modalCaption = document.getElementById('modal-caption');
+
+        function openModal(imgSrc, caption) {
+            // Check if the placeholder link is still present
+            if (!imgSrc || imgSrc.includes('[YOUR_') || imgSrc === "undefined") {
+                alert("Please upload your certificate image and update the link in the HTML code.");
+                return;
+            }
+            if(modal) {
+                modal.style.display = "block";
+                modalImg.src = imgSrc;
+                modalCaption.innerHTML = caption;
+            }
+        }
+
+        function closeModal() {
+            if(modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        // Close modal if clicking outside the image
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
